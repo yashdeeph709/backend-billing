@@ -19,7 +19,7 @@ services:
     image: billing-service:latest
     container_name: billing-service
     build:
-      context: ./
+      context: ./billing
       dockerfile: Dockerfile
     ports:
       - "4000:4000"
@@ -35,6 +35,13 @@ services:
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
       - SPRING_SQL_INIT_MODE=always
       - SPRING_JPA_DEFER_DATASOURCE_INITIALIZATION=true
+      -
+  frontend:
+    build:
+      context: ./lynx-billing
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
 
 volumes:
   pgdata-volume:
