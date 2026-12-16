@@ -1,5 +1,6 @@
 package com.lynx.billing.advice
 
+import com.lynx.billing.exceptions.DoctorUnavailableException
 import com.lynx.billing.exceptions.ResourceNotFoundException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail
@@ -33,5 +34,17 @@ class GlobalExceptionHandler {
             setProperty("timestamp", Instant.now())
         }
     }
+
+    @ExceptionHandler(DoctorUnavailableException::class)
+        fun handleDoctorUnavailableException(ex: DoctorUnavailableException): ProblemDetail{
+            return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                ex.message ?: "Doctor Unavailable"
+            ).apply {
+                title = "Doctor Unavailable"
+                type = URI.create("https://billing.com")
+                setProperty("timestamp", Instant.now())
+            }
+        }
 
 }
