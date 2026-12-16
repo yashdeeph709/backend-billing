@@ -8,19 +8,17 @@ import java.time.LocalDate
 
 
 data class CreateDoctorRequestDto(
-    @field:NotNull
-    @field:Size(min = 1, max = 255)
+    @field:NotBlank(message = "First Name is required")
     val firstName:String,
 
-    @field:NotNull
-    @field:Size(min = 1, max = 255)
+    @field:NotBlank(message = "Last Name is required")
     val lastName: String,
 
-    @field:NotBlank
+    @field:NotBlank(message = "NPINO is required")
     val npiNo: String,
 
-    @field:NotNull
-    val speciality:Int,
+    @field:NotBlank(message = "Speciality is required")
+    val speciality:String,
 
     @field:NotNull
     @field:PastOrPresent
@@ -28,9 +26,10 @@ data class CreateDoctorRequestDto(
 )
 
 data class DoctorResponseDto(
+    val id: Long?,
     val firstName:String,
     val lastName: String,
     val npiNo: String,
-    val speciality:Int,
+    val speciality:String,
     val practiceStart: LocalDate,
 )

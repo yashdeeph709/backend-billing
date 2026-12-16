@@ -1,30 +1,40 @@
 services:
   billing-db:
-    image: postgres:latest
+    image: postgres:18
     container_name: billing-db
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: password
       POSTGRES_DB: billing
-      PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "5432:5000"
+      - "5000:5432"
     volumes:
-      - pgdata-volume:/var/lib/postgresql/data
+      - pgdata-volume:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin -d billing" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
   billing-service:
     image: billing-service:latest
     container_name: billing-service
     build:
       context: ./
       dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    depends_on:
+      billing-db:
+        condition: service_healthy
     environment:
       - SERVER_PORT=4000
       - SERVER_ADDRESS=0.0.0.0 # CRUCIAL: Forces Spring to listen to external Docker network traffic
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://billing-db:5432/patients_db
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://billing-db:5432/billing
       - SPRING_DATASOURCE_USERNAME=admin
       - SPRING_DATASOURCE_PASSWORD=password
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
       - SPRING_SQL_INIT_MODE=always
+      - SPRING_JPA_DEFER_DATASOURCE_INITIALIZATION=true
 
 volumes:
-  pgdata:
+  pgdata-volume:

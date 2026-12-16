@@ -10,11 +10,9 @@ import java.time.LocalDate
 
 data class CreatePatientRequestDto(
     @field:NotBlank(message = "First Name is required")
-    @field:Size(min = 3, max = 50, message = "First Name needs to be between 3 to 50 characters length")
     val firstName: String,
 
     @field:NotBlank(message = "Last Name is required")
-    @field:Size(min = 3, max = 50, message = "Last Name needs to be between 3 to 50 characters length")
     val lastName: String,
 
     @field:NotNull(message = "Date of Birth is required")
@@ -31,6 +29,7 @@ data class CreatePatientRequestDto(
     val memberId: String,
 )
 data class PatientResponseDto(
+    val id: Long?,
     val firstName: String,
     val lastName: String,
     val dateOfBirth: LocalDate,
@@ -38,4 +37,6 @@ data class PatientResponseDto(
     val pcnNo: String,
     val memberId: String
 )
-
+data class ListResponseDto<T>(
+   val items: List<T>,
+)
